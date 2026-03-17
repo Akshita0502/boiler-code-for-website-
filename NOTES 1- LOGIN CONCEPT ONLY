@@ -1,0 +1,120 @@
+LOGIN PAGE 
+# login page with fake user data. 
+
+#flowchart -- 
+user sends email and pass
+react sends to backend 
+fastapi checks with db 
+if data found -- sucess 
+if not error message 
+
+#BACKEND FLOWCHART -
+
+wanna make app -- import fastapi
+wanna have erros being thrown -- http exception
+want the format to be automatically json --from pydantic import basemodel
+initialize app = fastapi()
+create a dummy user to test later replace with db 
+create a request model -  class loginrequest(basemodel) email: str and pass: str  to define what frontend will send 
+if format wrong -- error thrown 
+create endpoint for login runs for POST function -- @app.post("/login")
+create fucntion - def login(data : loginrequest) // run when login is called and data contains email and pass 
+check with db -  if data.email = fakeuser["email"] and data.password = fakeuser["password"]: success msg returns 
+else raise http exception (status code = 401, detail = "invalid credentials" )
+
+
+# code - 
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI()
+
+fake_user = {
+    "email": "test@gmail.com",
+    "password": "1234"
+}
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+@app.post("/login")
+def login(data: LoginRequest):
+    if data.email == fake_user["email"] and data.password == fake_user["password"]:
+        return {"message": "Login successful"}
+    else:
+        raise HTTPException(status_code=401, detail="Invalid credentials")
+
+
+#FRONTEND FLOWCHART - 
+
+import {usestate} from react -- memory system import kro 
+create component (first letter cap) Login 
+create state variables - email, setemail, pass and setpassword - email → stores input value setEmail → updates email
+create login function - const handleLogin = async () => { runs when user clicks login 
+const res = await fetch("http://127.0.0.1:8000/login", { send backend call 
+request Configuration-method - post 
+headers - tell backend u r sending json data 
+convert to json using stringify 
+const data = await res.json()
+if response is ok then alert success or else data.detail
+ui part 
+return (
+take input - <input tye "email" placeholder  = "email" on change ={(e) = > setEmail(e.target.value)}
+pass input same way 
+export. 
+
+CODE - 
+import { useState } from "react";
+
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = async () => {
+    const res = await fetch("http://127.0.0.1:8000/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      alert("Login Success");
+    } else {
+      alert(data.detail);
+    }
+  };
+
+  return (
+    <div>
+      <h2>Login</h2>
+
+      <input
+        type="email"
+        placeholder="Email"
+        onChange={(e) => setEmail(e.target.value)}
+      />
+
+      <input
+        type="password"
+        placeholder="Password"
+        onChange={(e) => setPassword(e.target.value)}
+      />
+
+      <button onClick={handleLogin}>Login</button>
+    </div>
+  );
+}
+
+export default Login;
+
+                                                                                               
+
+
+
+
+
