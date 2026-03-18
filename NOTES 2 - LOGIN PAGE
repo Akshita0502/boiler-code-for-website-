@@ -1,0 +1,73 @@
+#FLOWCHART TO UNDERSTAND AUTH 
+
+[User Signup]
+              ↓
+   [Hash Password 🔐]
+              ↓
+     [Store in DB]
+        [User Login]
+              ↓
+     [Fetch from DB]
+              ↓
+     [Verify Password]
+        ↓           ↓
+     VALID       INVALID
+        ↓           ↓
+ [Generate JWT]   [Error]
+        ↓
+ [Send Token to UI]
+        ↓
+ [Frontend stores token]
+
+# Password hashing:
+- You NEVER store real password
+- You only compare hashes
+
+#JWT:
+-Acts like login session
+-No need to login again and again
+
+backend/app/database.py-
+
+1. create engine - bridge to connect python with postgreSQL - from sqlalchemy import create_engine
+2. Import sessionmaker & declarative_base- from sqlalchemy.orm import sessionmaker, declarative_base
+session maker - used to talk to the db and perform queries 
+declarativebase - create table (models)
+3. Database URL- this tells which db? - postgresql
+username - postgres
+pass- pass 
+host - localhost 
+port
+db name - notesdb
+format - postgresql://username:password@host:port/dbname
+4. Create Engine - engine = create_engine(DATABASE_URL)
+establish connection to db
+5. Create Session - SessionLocal = sessionmaker(bind=engine) - creates db session factory 
+6. create base = base = declarative_base() 
+all models will inherit this 
+# to remember- 
+Concept	        Real Life
+DATABASE_URL	  Address of office
+engine	        Road connection
+Session	        Employee doing work
+Base	          Office blueprint
+
+
+
+[FastAPI App Starts]
+        ↓
+[Read DATABASE_URL]
+        ↓
+[create_engine()]
+        ↓
+[Connection to PostgreSQL]
+        ↓
+[sessionmaker()]
+        ↓
+[SessionLocal created]
+        ↓
+[declarative_base()]
+        ↓
+[Base ready for models]
+        ↓
+[Models use Base → Tables created]
